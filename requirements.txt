@@ -1,0 +1,10 @@
+elasticsearch>=8,<9
+openai
+pydantic>=2
+faker
+numpy
+pyyaml
+rapidfuzz
+rich
+pytest
+python-dotenv
