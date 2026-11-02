@@ -46,7 +46,9 @@ REGISTRY = {
                 "type": "enum", "values": GROUPS,
                 "help": "asset category. Lehengas, sherwanis, sarees, gharara, waistcoats = Clothing; "
                         "bulldozers, excavators, backhoes, loaders = Heavy Equipment; "
-                        "tents, tables, stage lights = Event Equipment; drills, saws, grinders = Tools",
+                        "tents, tables, stage lights = Event Equipment; drills, saws, grinders = Tools; "
+                        "patient monitors, ultrasound, wheelchairs, defibrillators and anything in a "
+                        "hospital ward (ICU, emergency, cardiology) = Medical Equipment",
             },
             "location": {
                 "type": "keyword", "values": None,   # filled from data or ES at startup
