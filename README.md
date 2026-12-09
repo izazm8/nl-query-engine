@@ -11,19 +11,19 @@ Understood as: Group: Forklifts · State: In maintenance · Maintenance due date
 
 The LLM's only job is to **understand the question**. It fills in a small, strictly typed form: route, filters, leftover words. Plain Python code checks that form against a whitelist, adds the account filter, and builds the Elasticsearch query. The LLM never writes SQL or query DSL, never sees the database, and never decides which account's data is searched.
 
-This is a working prototype on 5,000 fake assets (laptops, forklifts, bulldozers, lehengas, medical equipment and more) across two accounts, built to learn and prove the approach before porting it to a Rails app.
+This is a standalone, working prototype on 5,000 fake assets (laptops, forklifts, bulldozers, lehengas, medical equipment and more) across two accounts (tenants), built to explore and measure this design end to end.
 
 ---
 
 ## Why this approach?
 
-Most "chat with your data" demos use one of three designs. Each has a problem in a real multi-tenant product.
+Most "chat with your data" demos use one of three designs. Each has a problem in a multi-tenant application, where many customers' data lives side by side.
 
 | Approach | Problem |
 |---|---|
 | **LLM writes SQL** (text-to-SQL agent) | The model needs schema and database access. One prompt injection or bad join can leak another customer's data, run an expensive query or touch rows it shouldn't. Hard to audit, hard to test. |
 | **Vector / keyword search only** | Similarity search ranks text that *looks like* the question. "Overdue maintenance" needs `state = in_maintenance AND due_date < today`. Similarity can't express "less than today" or "not checked out", and happily returns items whose notes merely *mention* maintenance. |
-| **LLM fills the product's UI filters** | Only works where a filter UI exists, and is limited to what that UI can express. |
+| **LLM fills an app's existing UI filters** | Only works where a filter UI exists, and is limited to what that UI can express. |
 
 **This engine: the LLM produces data, code produces queries.**
 
